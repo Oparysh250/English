@@ -2,7 +2,1622 @@
 <html lang="ru" class="dark">
 <head>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, <!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+  <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>AviaExam Trainer — Билеты и Термины</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#090D16',
+            cockpit: '#121A2C',
+            radar: '#34D399',
+            coral: '#FB7185',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --sat: env(safe-area-inset-top, 0px);
+      --sab: env(safe-area-inset-bottom, 0px);
+    }
+
+    html, body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+      overflow-x: hidden;
+    }
+
+    .safe-top {
+      padding-top: max(10px, var(--sat));
+    }
+
+    .safe-bottom {
+      padding-bottom: max(10px, var(--sab));
+    }
+
+    .main-scroll {
+      padding-bottom: calc(96px + var(--sab));
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.05);
+    }
+
+    .dark .glass-card {
+      background: rgba(18, 26, 44, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    /* 3D Flip Card */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .flip-back {
+      transform: rotateY(180deg);
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-enter {
+      animation: fadeSlideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 dark:bg-obsidian dark:text-slate-100 transition-colors duration-200 select-none">
+
+  <!-- Ambient Cockpit Glow -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10 hidden dark:block">
+    <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[540px] h-[240px] bg-sky-500/10 blur-[110px] rounded-full"></div>
+    <div class="absolute bottom-0 right-0 w-[320px] h-[320px] bg-cyan-500/5 blur-[100px] rounded-full"></div>
+  </div>
+
+  <!-- Sticky Top Header + BIG TOP-LEVEL WORKSPACE SWITCHER -->
+  <header class="sticky top-0 z-30 bg-white/85 dark:bg-obsidian/85 backdrop-blur-xl border-b border-slate-200/80 dark:border-white/[0.08] safe-top px-4 pb-3 transition-colors">
+    <div class="max-w-2xl mx-auto space-y-2.5">
+      <!-- Top Row: Brand, Stats Pill, Theme Toggle -->
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-500 dark:text-sky-400">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-sm font-extrabold tracking-tight text-slate-900 dark:text-white leading-none">AviaExam Trainer</h1>
+            <p id="header-subtitle" class="text-[11px] text-slate-500 dark:text-slate-400 font-medium mt-0.5">Reported Speech • 15 фраз</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <!-- Active Workspace Mastery Pill -->
+          <div class="flex items-center gap-1.5 bg-slate-100 dark:bg-cockpit border border-slate-200 dark:border-white/[0.08] rounded-full px-3 py-1">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span id="header-mastery-text" class="font-mono text-[11px] font-bold text-slate-700 dark:text-slate-200">0/15</span>
+          </div>
+
+          <!-- Theme Toggle -->
+          <button onclick="toggleTheme()" aria-label="Сменить тему" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-cockpit border border-slate-200 dark:border-white/[0.08] flex items-center justify-center text-slate-600 dark:text-slate-300 active:scale-95 transition">
+            <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+            <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- BIG WORKSPACE SEGMENTED CONTROL -->
+      <div class="grid grid-cols-2 p-1 bg-slate-200/80 dark:bg-cockpit rounded-2xl border border-slate-200 dark:border-white/[0.08]">
+        <button id="ws-btn-tickets" onclick="switchWorkspace('tickets')" class="py-2.5 px-3 rounded-xl text-xs font-extrabold transition-all flex items-center justify-center gap-1.5 bg-sky-500 text-slate-950 shadow-sm">
+          <span>✈️</span>
+          <span>Билеты (15 фраз)</span>
+        </button>
+        <button id="ws-btn-terms" onclick="switchWorkspace('terms')" class="py-2.5 px-3 rounded-xl text-xs font-extrabold transition-all flex items-center justify-center gap-1.5 text-slate-600 dark:text-slate-400">
+          <span>📘</span>
+          <span>Термины (37 слов)</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-28 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-200">
+    <div id="toast-inner" class="bg-slate-900 dark:bg-cockpit border border-sky-500/40 text-white text-xs font-semibold px-4 py-2.5 rounded-2xl shadow-xl whitespace-nowrap"></div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT CONTAINER                                                -->
+  <!-- ===================================================================== -->
+  <main class="max-w-2xl mx-auto px-4 pt-4 main-scroll">
+
+    <!-- =================================================================== -->
+    <!-- WORKSPACE 1: БИЛЕТЫ (15 ФРАЗ — REPORTED SPEECH)                     -->
+    <!-- =================================================================== -->
+    <div id="workspace-tickets" class="space-y-4">
+
+      <!-- TICKET TAB 1: ЗАУЧИВАНИЕ (QUIZLET) -->
+      <section id="t-tab-learn" class="space-y-4 animate-enter">
+        <div class="glass-card rounded-3xl p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="font-mono text-[10px] uppercase tracking-wider font-bold text-sky-500 dark:text-sky-400">Quizlet • Раунды по 5</span>
+              <h2 class="text-sm font-bold text-slate-900 dark:text-white">Изучено <span id="tl-mastered" class="font-mono text-emerald-500 dark:text-radar">0</span> из 15</h2>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="tl-round-badge" class="font-mono text-[11px] font-bold px-2.5 py-1 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">Раунд 1</span>
+              <button onclick="toggleResetBar('tl-reset-bar', true)" class="text-[11px] font-semibold text-slate-400 hover:text-coral px-2 py-1">Сброс</button>
+            </div>
+          </div>
+
+          <div id="tl-reset-bar" class="hidden bg-rose-500/10 border border-rose-500/30 rounded-2xl p-2.5 flex items-center justify-between gap-2">
+            <span class="text-xs font-medium text-rose-600 dark:text-coral">Сбросить прогресс по билетам?</span>
+            <div class="flex gap-1.5">
+              <button onclick="toggleResetBar('tl-reset-bar', false)" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-800">Отмена</button>
+              <button onclick="resetTicketsProgress()" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-500 text-white">Сбросить</button>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <div class="flex justify-between text-[11px] text-slate-500 dark:text-slate-400 font-medium">
+              <span id="tl-stage-label">Этап 1: Выбор формы</span>
+              <span id="tl-queue-label" class="font-mono">Осталось: 5</span>
+            </div>
+            <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+              <div id="tl-progress-bar" class="h-full bg-gradient-to-r from-sky-500 to-emerald-400 transition-all duration-300" style="width:0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Active Ticket Learn Card -->
+        <div id="tl-active" class="space-y-3.5">
+          <div class="glass-card rounded-3xl p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span id="tl-pill" class="font-mono text-[10px] font-bold uppercase px-2.5 py-1 rounded-lg bg-sky-500/15 text-sky-600 dark:text-sky-400 border border-sky-500/20">Этап 1 • Выбор</span>
+              <span id="tl-requeue" class="hidden font-mono text-[10px] font-bold uppercase px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/25">↺ Повтор ошибки</span>
+            </div>
+            <p id="tl-ru" class="text-[15px] font-semibold text-slate-900 dark:text-white leading-relaxed"></p>
+            <div id="tl-gap-box" class="bg-slate-100 dark:bg-obsidian/80 border border-slate-200 dark:border-white/[0.06] rounded-2xl p-3.5">
+              <p id="tl-gap-text" class="text-sm font-medium text-slate-700 dark:text-sky-200 leading-relaxed"></p>
+            </div>
+          </div>
+
+          <!-- Stage 1: 4 Options -->
+          <div id="tl-stage1" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+
+          <!-- Stage 2: Block Assembly -->
+          <div id="tl-stage2" class="hidden space-y-3">
+            <div id="tl-s2-drop" class="glass-card rounded-2xl p-3.5 min-h-[84px] border-2 border-dashed border-slate-300 dark:border-slate-700 transition-colors">
+              <p id="tl-s2-placeholder" class="text-xs text-slate-400 text-center py-4">Собери английское предложение из блоков ниже</p>
+              <div id="tl-s2-selected" class="flex flex-wrap gap-2"></div>
+            </div>
+            <div id="tl-s2-pool" class="flex flex-wrap gap-2"></div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button onclick="clearTicketLearnS2()" class="py-3 rounded-2xl bg-slate-200 dark:bg-cockpit border border-slate-300 dark:border-white/[0.08] text-slate-700 dark:text-slate-300 text-xs font-bold active:scale-95 transition">Очистить</button>
+              <button onclick="checkTicketLearnS2()" class="py-3 rounded-2xl bg-sky-500 text-slate-950 text-xs font-extrabold active:scale-95 transition">Проверить</button>
+            </div>
+          </div>
+
+          <!-- Feedback -->
+          <div id="tl-feedback" class="hidden rounded-3xl p-4 border space-y-2.5 animate-enter">
+            <div class="flex items-center justify-between">
+              <span id="tl-fb-title" class="text-sm font-extrabold"></span>
+              <span id="tl-fb-rule-tag" class="font-mono text-[10px] font-bold px-2 py-0.5 rounded-md bg-black/10 dark:bg-white/10"></span>
+            </div>
+            <p id="tl-fb-en" class="text-xs font-semibold text-slate-800 dark:text-sky-200 leading-relaxed"></p>
+            <button onclick="advanceTicketLearn()" class="w-full py-3 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-950 text-xs font-extrabold active:scale-[0.98] transition">Продолжить →</button>
+          </div>
+        </div>
+
+        <!-- Round Summary -->
+        <div id="tl-summary" class="hidden glass-card rounded-3xl p-6 text-center space-y-4 animate-enter">
+          <div class="text-4xl">✈️</div>
+          <div>
+            <h3 id="tl-sum-title" class="text-lg font-extrabold text-slate-900 dark:text-white">Раунд завершен!</h3>
+            <p id="tl-sum-desc" class="text-xs text-slate-500 dark:text-slate-400 mt-1"></p>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-slate-100 dark:bg-obsidian/80 rounded-2xl p-3">
+              <p class="text-[10px] uppercase font-bold text-slate-500">Точность</p>
+              <p id="tl-sum-acc" class="font-mono text-xl font-extrabold text-sky-500 mt-0.5">100%</p>
+            </div>
+            <div class="bg-slate-100 dark:bg-obsidian/80 rounded-2xl p-3">
+              <p class="text-[10px] uppercase font-bold text-slate-500">Освоено</p>
+              <p id="tl-sum-total" class="font-mono text-xl font-extrabold text-emerald-500 dark:text-radar mt-0.5">0/15</p>
+            </div>
+          </div>
+          <button onclick="startTicketLearnRound()" class="w-full py-3.5 rounded-2xl bg-sky-500 text-slate-950 text-sm font-extrabold active:scale-[0.98] transition">Следующий раунд →</button>
+        </div>
+      </section>
+
+      <!-- TICKET TAB 2: КАРТОЧКИ (3D) -->
+      <section id="t-tab-cards" class="hidden space-y-4 animate-enter">
+        <div class="glass-card rounded-3xl p-3.5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <!-- Direction Toggle -->
+            <div class="grid grid-cols-2 p-1 bg-slate-100 dark:bg-obsidian rounded-xl border border-slate-200 dark:border-white/[0.06] flex-1">
+              <button id="tc-dir-ru" onclick="setTicketCardDir('ru')" class="py-1.5 text-[11px] font-bold rounded-lg bg-sky-500 text-slate-950 transition">Сначала RU</button>
+              <button id="tc-dir-en" onclick="setTicketCardDir('en')" class="py-1.5 text-[11px] font-bold rounded-lg text-slate-500 dark:text-slate-400 transition">Сначала EN</button>
+            </div>
+            <button onclick="shuffleTicketCards()" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-obsidian border border-slate-200 dark:border-white/[0.08] text-xs font-bold text-slate-700 dark:text-slate-200 active:scale-95 transition">🔀</button>
+          </div>
+          <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 font-mono font-bold">
+            <span id="tc-counter">Карточка 1 / 15</span>
+            <span id="tc-known-badge" class="text-emerald-500 dark:text-radar">Знаю: 0</span>
+          </div>
+        </div>
+
+        <div class="perspective-1000 cursor-pointer" onclick="flipCard('tc-flip')">
+          <div id="tc-flip" class="flip-inner min-h-[290px]">
+            <!-- Front -->
+            <div class="flip-face absolute inset-0 glass-card rounded-3xl p-5 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span id="tc-front-badge" class="font-mono text-[10px] font-bold px-2.5 py-1 rounded-lg bg-sky-500/15 text-sky-600 dark:text-sky-400">Билет №1</span>
+                <span id="tc-front-lang" class="font-mono text-[10px] font-bold text-slate-400">RU</span>
+              </div>
+              <p id="tc-front-text" class="text-base font-bold text-slate-900 dark:text-white leading-relaxed my-3 overflow-y-auto no-scrollbar"></p>
+              <p class="text-center text-[11px] text-slate-400 font-medium">👆 Нажми, чтобы перевернуть</p>
+            </div>
+            <!-- Back -->
+            <div class="flip-face flip-back absolute inset-0 glass-card rounded-3xl p-5 flex flex-col justify-between border-sky-500/35">
+              <div class="flex items-center justify-between gap-2">
+                <span id="tc-back-lang" class="font-mono text-[10px] font-bold px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-radar">EN</span>
+                <span id="tc-back-rule" class="font-mono text-[10px] font-bold px-2 py-1 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400 truncate max-w-[180px]"></span>
+              </div>
+              <p id="tc-back-text" class="text-[15px] font-semibold text-slate-900 dark:text-sky-100 leading-relaxed my-3 overflow-y-auto no-scrollbar"></p>
+              <p class="text-center text-[11px] text-slate-400 font-medium">👆 Нажми, чтобы вернуть</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <button onclick="markTicketCard(false)" class="py-3.5 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-600 dark:text-amber-400 text-xs font-extrabold active:scale-95 transition">↻ Повторить</button>
+          <button onclick="markTicketCard(true)" class="py-3.5 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-600 dark:text-radar text-xs font-extrabold active:scale-95 transition">✓ Знаю</button>
+        </div>
+      </section>
+
+      <!-- TICKET TAB 3: ПИСЬМО (TYPING) -->
+      <section id="t-tab-type" class="hidden space-y-4 animate-enter">
+        <div class="glass-card rounded-3xl p-4 flex items-center justify-between">
+          <div>
+            <span class="font-mono text-[10px] uppercase font-bold text-sky-500 dark:text-sky-400">Письменный перевод</span>
+            <h2 class="text-sm font-bold text-slate-900 dark:text-white">Билет <span id="tt-num" class="font-mono">1</span> из 15</h2>
+          </div>
+          <div class="flex gap-1.5">
+            <button onclick="prevTicketType()" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-obsidian border border-slate-200 dark:border-white/[0.08] flex items-center justify-center active:scale-95">←</button>
+            <button onclick="nextTicketType()" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-obsidian border border-slate-200 dark:border-white/[0.08] flex items-center justify-center active:scale-95">→</button>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-3xl p-5 space-y-3">
+          <span id="tt-rule-badge" class="font-mono text-[10px] font-bold px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400"></span>
+          <p id="tt-ru" class="text-[15px] font-semibold text-slate-900 dark:text-white leading-relaxed"></p>
+        </div>
+
+        <div class="space-y-2.5">
+          <textarea id="tt-input" rows="3" placeholder="Напечатай перевод на английском..." class="w-full glass-card rounded-2xl p-4 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-sky-500 resize-none select-text"></textarea>
+          <div class="grid grid-cols-3 gap-2">
+            <button onclick="hintTicketType()" class="py-3 rounded-2xl bg-slate-100 dark:bg-cockpit border border-slate-200 dark:border-white/[0.08] text-amber-600 dark:text-amber-400 text-xs font-bold active:scale-95">💡 Слово</button>
+            <button onclick="revealTicketType()" class="py-3 rounded-2xl bg-slate-100 dark:bg-cockpit border border-slate-200 dark:border-white/[0.08] text-slate-600 dark:text-slate-300 text-xs font-bold active:scale-95">Ответ</button>
+            <button onclick="checkTicketType()" class="py-3 rounded-2xl bg-sky-500 text-slate-950 text-xs font-extrabold active:scale-95">Проверить</button>
+          </div>
+        </div>
+
+        <div id="tt-feedback" class="hidden rounded-3xl p-4 border space-y-2.5 animate-enter">
+          <p id="tt-fb-status" class="text-sm font-extrabold"></p>
+          <p id="tt-fb-en" class="text-xs font-semibold text-slate-800 dark:text-sky-200 leading-relaxed"></p>
+          <button onclick="nextTicketType()" class="w-full py-3 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-950 text-xs font-extrabold">Следующий билет →</button>
+        </div>
+      </section>
+
+      <!-- TICKET TAB 4: ШПАРГАЛКА -->
+      <section id="t-tab-cheat" class="hidden space-y-3.5 animate-enter">
+        <div class="bg-gradient-to-br from-sky-500/15 via-sky-500/5 to-transparent border border-sky-500/30 rounded-3xl p-4 space-y-1.5">
+          <span class="font-mono text-[10px] font-bold uppercase text-sky-600 dark:text-sky-400">Главный принцип</span>
+          <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">Шаг назад во времени (Backshift)</h3>
+          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Если в начале стоит прошедший глагол (<code class="font-mono text-sky-500">said, reported, explained, confirmed</code>), он тянет время во второй части на 1 шаг назад.</p>
+        </div>
+
+        <div class="glass-card rounded-3xl p-4 space-y-2 text-xs">
+          <h4 class="font-bold text-sm text-slate-900 dark:text-white mb-2">Таблица сдвигов</h4>
+          <div class="flex justify-between bg-slate-100 dark:bg-obsidian/80 p-2.5 rounded-xl"><span>Present Simple → <b>Past Simple</b></span><span class="font-mono text-sky-500">is → was</span></div>
+          <div class="flex justify-between bg-slate-100 dark:bg-obsidian/80 p-2.5 rounded-xl"><span>Present Cont. → <b>Past Cont.</b></span><span class="font-mono text-sky-500">is moving → was moving</span></div>
+          <div class="flex justify-between bg-slate-100 dark:bg-obsidian/80 p-2.5 rounded-xl"><span>Past Simple → <b>Past Perfect</b></span><span class="font-mono text-amber-500">gave → had given</span></div>
+          <div class="flex justify-between bg-slate-100 dark:bg-obsidian/80 p-2.5 rounded-xl"><span>Future (will) → <b>would</b></span><span class="font-mono text-emerald-500">will → would</span></div>
+          <div class="flex justify-between bg-slate-100 dark:bg-obsidian/80 p-2.5 rounded-xl"><span>can / must → <b>could / had to</b></span><span class="font-mono text-sky-500">can → could</span></div>
+          <div class="flex justify-between bg-slate-100 dark:bg-obsidian/80 p-2.5 rounded-xl"><span>Вопрос «как» → <b>how to + V</b></span><span class="font-mono text-sky-500">asked how to get</span></div>
+        </div>
+
+        <div class="bg-amber-500/10 border border-amber-500/30 rounded-3xl p-4 space-y-1.5 text-xs">
+          <h4 class="font-extrabold text-amber-600 dark:text-amber-400">⚡ Почему бывает «had had» подряд?</h4>
+          <p class="text-slate-700 dark:text-slate-300 leading-relaxed">Первое <b class="font-mono">had</b> — значок времени Past Perfect (не переводится). Второе <b class="font-mono">had</b> — 3-я форма глагола <i>have</i> (иметь). Например: <i>He said they <b>had had</b> a problem.</i></p>
+        </div>
+
+        <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-3xl p-4 space-y-1.5 text-xs">
+          <h4 class="font-extrabold text-emerald-600 dark:text-radar">✅ Исключение — Билет №4</h4>
+          <p class="text-slate-700 dark:text-slate-300 leading-relaxed">Если речь про вечное правило или инструкцию (<i>когда пилот отвечает на вызов, он должен включить позывной</i>), время <b>не сдвигается</b>: <code class="font-mono">responds ... must include</code>.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- WORKSPACE 2: ТЕРМИНЫ (UNIT 1: RUNWAY INCURSION — 37 СЛОВ)           -->
+    <!-- =================================================================== -->
+    <div id="workspace-terms" class="hidden space-y-4">
+
+      <!-- PROMINENT DIRECTION SWITCHER (Applies to Cards, Typing, Quizlet) -->
+      <div class="glass-card rounded-2xl p-1.5 flex items-center gap-1.5">
+        <button id="terms-dir-en" onclick="setTermsDir('en')" class="flex-1 py-2 px-2 rounded-xl text-[11px] font-extrabold transition bg-sky-500 text-slate-950 shadow-sm">
+          Сначала Английский (EN → RU)
+        </button>
+        <button id="terms-dir-ru" onclick="setTermsDir('ru')" class="flex-1 py-2 px-2 rounded-xl text-[11px] font-extrabold transition text-slate-500 dark:text-slate-400">
+          Сначала Русский (RU → EN)
+        </button>
+      </div>
+
+      <!-- TERMS TAB 1: КАРТОЧКИ (3D) -->
+      <section id="v-tab-cards" class="space-y-4 animate-enter">
+        <div class="glass-card rounded-3xl p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span id="vc-counter" class="font-mono text-xs font-bold text-slate-700 dark:text-slate-200">1 / 37</span>
+            <div class="flex items-center gap-2">
+              <span id="vc-known-stat" class="font-mono text-xs font-bold text-emerald-500 dark:text-radar">Знаю: 0</span>
+              <button onclick="shuffleTermCards()" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-obsidian border border-slate-200 dark:border-white/[0.08] text-xs font-bold active:scale-95">🔀 Перемешать</button>
+            </div>
+          </div>
+          <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+            <div id="vc-progress" class="h-full bg-sky-500 transition-all duration-300" style="width: 3%"></div>
+          </div>
+        </div>
+
+        <div class="perspective-1000 cursor-pointer" onclick="flipCard('vc-flip')">
+          <div id="vc-flip" class="flip-inner min-h-[250px]">
+            <!-- Front -->
+            <div class="flip-face absolute inset-0 glass-card rounded-3xl p-6 flex flex-col justify-between text-center">
+              <div class="flex justify-between items-center">
+                <span id="vc-front-num" class="font-mono text-[10px] font-bold px-2 py-0.5 rounded-md bg-sky-500/15 text-sky-600 dark:text-sky-400">#1</span>
+                <span id="vc-front-lang" class="font-mono text-[10px] font-bold text-slate-400">EN</span>
+              </div>
+              <p id="vc-front-text" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white leading-snug my-4"></p>
+              <p class="text-[11px] text-slate-400 font-medium">👆 Нажми, чтобы перевернуть</p>
+            </div>
+            <!-- Back -->
+            <div class="flip-face flip-back absolute inset-0 glass-card rounded-3xl p-6 flex flex-col justify-between text-center border-sky-500/35">
+              <div class="flex justify-between items-center">
+                <span id="vc-back-num" class="font-mono text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-600 dark:text-radar">Перевод</span>
+                <span id="vc-back-lang" class="font-mono text-[10px] font-bold text-slate-400">RU</span>
+              </div>
+              <p id="vc-back-text" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-sky-200 leading-snug my-4"></p>
+              <p class="text-[11px] text-slate-400 font-medium">👆 Нажми, чтобы вернуть</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <button onclick="markTermCard(false)" class="py-3.5 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-600 dark:text-amber-400 text-xs font-extrabold active:scale-95 transition">Повторить ↻</button>
+          <button onclick="markTermCard(true)" class="py-3.5 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-600 dark:text-radar text-xs font-extrabold active:scale-95 transition">Знаю ✓</button>
+        </div>
+      </section>
+
+      <!-- TERMS TAB 2: ВЫПИСЫВАНИЕ (TYPING) -->
+      <section id="v-tab-type" class="hidden space-y-4 animate-enter">
+        <div class="glass-card rounded-3xl p-4 flex items-center justify-between">
+          <div>
+            <span class="font-mono text-[10px] uppercase font-bold text-sky-500 dark:text-sky-400">Выписывание с клавиатуры</span>
+            <h2 class="text-sm font-bold text-slate-900 dark:text-white">Термин <span id="vt-counter" class="font-mono">1 / 37</span></h2>
+          </div>
+          <button onclick="shuffleTermType()" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-obsidian border border-slate-200 dark:border-white/[0.08] text-xs font-bold active:scale-95">🔀</button>
+        </div>
+
+        <div class="glass-card rounded-3xl p-5 space-y-2 text-center">
+          <span id="vt-prompt-lang" class="font-mono text-[10px] font-bold uppercase px-2.5 py-1 rounded-lg bg-sky-500/15 text-sky-600 dark:text-sky-400">Переведи на русский</span>
+          <p id="vt-prompt-text" class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white pt-2"></p>
+        </div>
+
+        <div class="space-y-2.5">
+          <input id="vt-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Введи перевод и нажми Enter..." class="w-full glass-card rounded-2xl px-4 py-3.5 text-sm font-medium text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-sky-500 select-text" />
+          <div class="grid grid-cols-3 gap-2">
+            <button onclick="hintTermType()" class="py-3 rounded-2xl bg-slate-100 dark:bg-cockpit border border-slate-200 dark:border-white/[0.08] text-amber-600 dark:text-amber-400 text-xs font-bold active:scale-95">💡 Подсказка</button>
+            <button onclick="dontKnowTermType()" class="py-3 rounded-2xl bg-slate-100 dark:bg-cockpit border border-slate-200 dark:border-white/[0.08] text-slate-600 dark:text-slate-300 text-xs font-bold active:scale-95">Не знаю</button>
+            <button onclick="checkTermType()" class="py-3 rounded-2xl bg-sky-500 text-slate-950 text-xs font-extrabold active:scale-95">Проверить</button>
+          </div>
+        </div>
+
+        <div id="vt-feedback" class="hidden rounded-3xl p-4 border space-y-2.5 animate-enter">
+          <p id="vt-fb-status" class="text-sm font-extrabold"></p>
+          <p id="vt-fb-answer" class="text-sm font-semibold text-slate-800 dark:text-sky-200"></p>
+          <button onclick="nextTermType()" class="w-full py-3 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-950 text-xs font-extrabold">Дальше →</button>
+        </div>
+      </section>
+
+      <!-- TERMS TAB 3: ЗАУЧИВАНИЕ (QUIZLET - ROUNDS OF 7) -->
+      <section id="v-tab-learn" class="hidden space-y-4 animate-enter">
+        <div class="glass-card rounded-3xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="font-mono text-[10px] uppercase font-bold text-sky-500 dark:text-sky-400">Quizlet • Раунды по 7</span>
+              <h2 class="text-sm font-bold text-slate-900 dark:text-white">Изучено <span id="vl-mastered" class="font-mono text-emerald-500 dark:text-radar">0</span> из 37</h2>
+            </div>
+            <span id="vl-round-badge" class="font-mono text-[11px] font-bold px-2.5 py-1 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">Раунд 1</span>
+          </div>
+          <div class="space-y-1">
+            <div class="flex justify-between text-[11px] text-slate-500 dark:text-slate-400 font-medium">
+              <span id="vl-stage-label">Этап 1: Выбор из 4</span>
+              <span id="vl-queue-label" class="font-mono">Осталось: 7</span>
+            </div>
+            <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+              <div id="vl-progress-bar" class="h-full bg-gradient-to-r from-sky-500 to-emerald-400 transition-all duration-300" style="width:0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Active Term Learn Card -->
+        <div id="vl-active" class="space-y-3.5">
+          <div class="glass-card rounded-3xl p-5 space-y-2.5 text-center">
+            <div class="flex items-center justify-between">
+              <span id="vl-pill" class="font-mono text-[10px] font-bold uppercase px-2.5 py-1 rounded-lg bg-sky-500/15 text-sky-600 dark:text-sky-400">Этап 1 • Выбор</span>
+              <span id="vl-requeue" class="hidden font-mono text-[10px] font-bold uppercase px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400">↺ Повтор</span>
+            </div>
+            <p id="vl-prompt" class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white py-2"></p>
+          </div>
+
+          <!-- Stage 1: 4 Options -->
+          <div id="vl-stage1" class="grid grid-cols-1 gap-2.5"></div>
+
+          <!-- Stage 2: Keyboard Typing -->
+          <div id="vl-stage2" class="hidden space-y-2.5">
+            <input id="vl-s2-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Введи перевод..." class="w-full glass-card rounded-2xl px-4 py-3.5 text-sm font-medium text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-sky-500 select-text" />
+            <div class="grid grid-cols-2 gap-2.5">
+              <button onclick="dontKnowTermLearnS2()" class="py-3 rounded-2xl bg-slate-200 dark:bg-cockpit border border-slate-300 dark:border-white/[0.08] text-slate-700 dark:text-slate-300 text-xs font-bold active:scale-95">Не знаю</button>
+              <button onclick="checkTermLearnS2()" class="py-3 rounded-2xl bg-sky-500 text-slate-950 text-xs font-extrabold active:scale-95">Проверить</button>
+            </div>
+          </div>
+
+          <!-- Feedback -->
+          <div id="vl-feedback" class="hidden rounded-3xl p-4 border space-y-2.5 animate-enter">
+            <p id="vl-fb-title" class="text-sm font-extrabold"></p>
+            <p id="vl-fb-answer" class="text-sm font-semibold text-slate-800 dark:text-sky-200"></p>
+            <button onclick="advanceTermLearn()" class="w-full py-3 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-950 text-xs font-extrabold">Продолжить →</button>
+          </div>
+        </div>
+
+        <!-- Round Summary -->
+        <div id="vl-summary" class="hidden glass-card rounded-3xl p-6 text-center space-y-4 animate-enter">
+          <div class="text-4xl">📘</div>
+          <div>
+            <h3 id="vl-sum-title" class="text-lg font-extrabold text-slate-900 dark:text-white">Раунд пройден!</h3>
+            <p id="vl-sum-desc" class="text-xs text-slate-500 dark:text-slate-400 mt-1"></p>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-slate-100 dark:bg-obsidian/80 rounded-2xl p-3">
+              <p class="text-[10px] uppercase font-bold text-slate-500">Точность</p>
+              <p id="vl-sum-acc" class="font-mono text-xl font-extrabold text-sky-500 mt-0.5">100%</p>
+            </div>
+            <div class="bg-slate-100 dark:bg-obsidian/80 rounded-2xl p-3">
+              <p class="text-[10px] uppercase font-bold text-slate-500">Освоено</p>
+              <p id="vl-sum-total" class="font-mono text-xl font-extrabold text-emerald-500 dark:text-radar mt-0.5">0/37</p>
+            </div>
+          </div>
+          <button onclick="startTermLearnRound()" class="w-full py-3.5 rounded-2xl bg-sky-500 text-slate-950 text-sm font-extrabold active:scale-[0.98]">Следующий раунд →</button>
+        </div>
+      </section>
+
+      <!-- TERMS TAB 4: ВСЕ ТЕРМИНЫ -->
+      <section id="v-tab-list" class="hidden space-y-3 animate-enter">
+        <div class="flex items-center gap-2">
+          <div class="relative flex-1">
+            <input id="v-search" type="text" oninput="renderTermsList()" placeholder="Поиск среди 37 терминов..." class="w-full glass-card rounded-2xl pl-9 pr-3 py-2.5 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-sky-500 select-text" />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+          <button onclick="toggleResetBar('vl-reset-bar', true)" class="px-3 py-2.5 rounded-2xl bg-rose-500/10 border border-rose-500/25 text-rose-500 dark:text-coral text-xs font-bold shrink-0">Сброс</button>
+        </div>
+
+        <div id="vl-reset-bar" class="hidden bg-rose-500/10 border border-rose-500/30 rounded-2xl p-2.5 flex items-center justify-between gap-2">
+          <span class="text-xs font-medium text-rose-600 dark:text-coral">Сбросить прогресс по всем 37 терминам?</span>
+          <div class="flex gap-1.5">
+            <button onclick="toggleResetBar('vl-reset-bar', false)" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-800">Отмена</button>
+            <button onclick="resetTermsProgress()" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-500 text-white">Сбросить</button>
+          </div>
+        </div>
+
+        <div id="v-list-container" class="space-y-2"></div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- STICKY BOTTOM NAVIGATION (Adapts to active Workspace) -->
+  <nav class="fixed bottom-0 left-0 right-0 z-40 bg-white/90 dark:bg-obsidian/90 backdrop-blur-xl border-t border-slate-200/80 dark:border-white/[0.08] safe-bottom">
+    <!-- Bottom Nav for WORKSPACE 1: TICKETS -->
+    <div id="nav-tickets" class="max-w-2xl mx-auto grid grid-cols-4 px-2 pt-2">
+      <button onclick="switchTicketTab('learn')" id="nt-learn" class="flex flex-col items-center gap-1 py-1 text-sky-500 dark:text-sky-400">
+        <span class="text-base leading-none">🧠</span>
+        <span class="text-[10px] font-bold">Заучивание</span>
+      </button>
+      <button onclick="switchTicketTab('cards')" id="nt-cards" class="flex flex-col items-center gap-1 py-1 text-slate-400 dark:text-slate-500">
+        <span class="text-base leading-none">🗂️</span>
+        <span class="text-[10px] font-bold">Карточки</span>
+      </button>
+      <button onclick="switchTicketTab('type')" id="nt-type" class="flex flex-col items-center gap-1 py-1 text-slate-400 dark:text-slate-500">
+        <span class="text-base leading-none">⌨️</span>
+        <span class="text-[10px] font-bold">Письмо</span>
+      </button>
+      <button onclick="switchTicketTab('cheat')" id="nt-cheat" class="flex flex-col items-center gap-1 py-1 text-slate-400 dark:text-slate-500">
+        <span class="text-base leading-none">📖</span>
+        <span class="text-[10px] font-bold">Шпаргалка</span>
+      </button>
+    </div>
+
+    <!-- Bottom Nav for WORKSPACE 2: TERMS -->
+    <div id="nav-terms" class="hidden max-w-2xl mx-auto grid grid-cols-4 px-2 pt-2">
+      <button onclick="switchTermTab('cards')" id="nv-cards" class="flex flex-col items-center gap-1 py-1 text-sky-500 dark:text-sky-400">
+        <span class="text-base leading-none">🗂️</span>
+        <span class="text-[10px] font-bold">Карточки</span>
+      </button>
+      <button onclick="switchTermTab('type')" id="nv-type" class="flex flex-col items-center gap-1 py-1 text-slate-400 dark:text-slate-500">
+        <span class="text-base leading-none">⌨️</span>
+        <span class="text-[10px] font-bold">Выписывание</span>
+      </button>
+      <button onclick="switchTermTab('learn')" id="nv-learn" class="flex flex-col items-center gap-1 py-1 text-slate-400 dark:text-slate-500">
+        <span class="text-base leading-none">🧠</span>
+        <span class="text-[10px] font-bold">Заучивание</span>
+      </button>
+      <button onclick="switchTermTab('list')" id="nv-list" class="flex flex-col items-center gap-1 py-1 text-slate-400 dark:text-slate-500">
+        <span class="text-base leading-none">📋</span>
+        <span class="text-[10px] font-bold">Все термины</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    // =========================================================================
+    // DATA: 15 EXAM TICKETS (REPORTED SPEECH)
+    // =========================================================================
+    const TICKETS = [
+      {
+        id: 1,
+        ru: "Водитель грузовика техобслуживания сказал, что он двигался по рулежной дорожке по направлению к аэровокзалу.",
+        en: "The maintenance truck driver said that he was moving along the taxiway towards the terminal.",
+        keyVerb: "was moving",
+        options: ["was moving", "is moving", "will move", "has moved"],
+        rule: "Past Continuous (процесс в момент речи)",
+        chunks: ["The maintenance truck driver said", "that he was moving", "along the taxiway", "towards the terminal."]
+      },
+      {
+        id: 2,
+        ru: "Инженер объяснил, что большинство оперативных ошибок были связаны с неполадками связи.",
+        en: "The engineer explained that most operational errors had been caused by communication failures.",
+        keyVerb: "had been caused",
+        options: ["had been caused", "are caused", "were causing", "will be caused"],
+        rule: "Past Perfect Passive (случилось раньше)",
+        chunks: ["The engineer explained", "that most operational errors", "had been caused", "by communication failures."]
+      },
+      {
+        id: 3,
+        ru: "Диспетчер предупредил, что вылетающие самолеты могли с легкостью пересечь ВПП, если пропускали рулежную дорожку.",
+        en: "The controller warned that outbound aircraft could easily cross the runway if they missed the taxiway.",
+        keyVerb: "could easily cross",
+        options: ["could easily cross", "can easily cross", "will easily cross", "must easily cross"],
+        rule: "can → could",
+        chunks: ["The controller warned", "that outbound aircraft", "could easily cross the runway", "if they missed the taxiway."]
+      },
+      {
+        id: 4,
+        ru: "Инструктор напомнил, что когда пилот отвечает на вызов диспетчера, он должен включить свой позывной.",
+        en: "The instructor reminded that when a pilot responds to a controller's call, he must include his callsign.",
+        keyVerb: "must include",
+        options: ["must include", "had included", "would include", "was including"],
+        rule: "Исключение: общее правило (без сдвига)",
+        chunks: ["The instructor reminded", "that when a pilot responds", "to a controller's call,", "he must include his callsign."]
+      },
+      {
+        id: 5,
+        ru: "Пассажир спросил, как попасть в здание администрации аэропорта, и ему ответили, что нужно двигаться по РД К в юго-восточном направлении и на втором перекрестке свернуть налево.",
+        en: "The passenger asked how to get to the airport administration building, and he was told to proceed via taxiway K southeast and turn left at the second intersection.",
+        keyVerb: "asked how to get",
+        options: ["asked how to get", "asked how did he get", "told how to get", "asked how getting"],
+        rule: "Косвенный вопрос + инфинитив",
+        chunks: ["The passenger asked how to get", "to the airport administration building,", "and he was told to proceed via taxiway K southeast", "and turn left at the second intersection."]
+      },
+      {
+        id: 6,
+        ru: "Диспетчер сообщил, что прибывающие самолеты должны были повернуть налево, чтобы избежать конфликта.",
+        en: "The controller reported that inbound aircraft had to turn left to avoid a conflict.",
+        keyVerb: "had to turn",
+        options: ["had to turn", "must turn", "have to turn", "will turn"],
+        rule: "must → had to",
+        chunks: ["The controller reported", "that inbound aircraft", "had to turn left", "to avoid a conflict."]
+      },
+      {
+        id: 7,
+        ru: "Пилот доложил, что, оставаясь на предварительном у ВПП 17, он получил разрешение на пересечение, но ВПП оказалась активной.",
+        en: "The pilot reported that while holding short of runway 17, he had received clearance to cross, but the runway turned out to be active.",
+        keyVerb: "had received",
+        options: ["had received", "receives", "will receive", "is receiving"],
+        rule: "Past Simple → Past Perfect",
+        chunks: ["The pilot reported that", "while holding short of runway 17,", "he had received clearance to cross,", "but the runway turned out to be active."]
+      },
+      {
+        id: 8,
+        ru: "Пилот спросил, как попасть на вертолетную площадку, и ему объяснили, что нужно двигаться по магистральной РД, а перед пересечением остановиться, поскольку на ВПП 17 самолет будет разгоняться.",
+        en: "The pilot asked how to get to the helipad, and it was explained to him to proceed along the main taxiway and stop before the intersection because an aircraft would be accelerating on runway 17.",
+        keyVerb: "would be accelerating",
+        options: ["would be accelerating", "will be accelerating", "is accelerating", "accelerates"],
+        rule: "will → would",
+        chunks: ["The pilot asked how to get to the helipad,", "and it was explained to him to proceed along the main taxiway", "and stop before the intersection", "because an aircraft would be accelerating on runway 17."]
+      },
+      {
+        id: 9,
+        ru: "Командир экипажа рассказал, что в сложных погодных условиях самолет сел на ВПП, а экипаж получил инструкции освобождать ВПП, двигаясь к перрону.",
+        en: "The captain said that in marginal weather conditions the aircraft had landed on the runway, and the crew had received instructions to vacate the runway moving towards the apron.",
+        keyVerb: "had landed",
+        options: ["had landed", "lands", "is landing", "will land"],
+        rule: "Past Simple → Past Perfect",
+        chunks: ["The captain said that in marginal weather conditions", "the aircraft had landed on the runway,", "and the crew had received instructions", "to vacate the runway moving towards the apron."]
+      },
+      {
+        id: 10,
+        ru: "Диспетчер подтвердил, что дал разрешение на взлет.",
+        en: "The controller confirmed that he had given takeoff clearance.",
+        keyVerb: "had given",
+        options: ["had given", "gives", "is giving", "will give"],
+        rule: "Past Simple → Past Perfect",
+        chunks: ["The controller confirmed", "that he had given", "takeoff clearance."]
+      },
+      {
+        id: 11,
+        ru: "Пилот доложил, что борт двигался по РД H, но пропустил указатель и стоп-линию и выехал на ВПП с противоположной стороны.",
+        en: "The pilot reported that the aircraft had been taxiing along taxiway H, but had missed the sign and stop-bar and entered the runway from the opposite side.",
+        keyVerb: "had missed",
+        options: ["had missed", "misses", "is missing", "will miss"],
+        rule: "Past Simple → Past Perfect",
+        chunks: ["The pilot reported that", "the aircraft had been taxiing along taxiway H,", "but had missed the sign and stop-bar", "and entered the runway from the opposite side."]
+      },
+      {
+        id: 12,
+        ru: "Диспетчер отметил, что три самолета ожидали очереди на исполнительный старт.",
+        en: "The controller noted that three aircraft were waiting in line to line up.",
+        keyVerb: "were waiting",
+        options: ["were waiting", "are waiting", "will wait", "wait"],
+        rule: "Past Continuous",
+        chunks: ["The controller noted", "that three aircraft", "were waiting in line", "to line up."]
+      },
+      {
+        id: 13,
+        ru: "Когда пилот повторил инструкцию, диспетчер осознал, что его неправильно поняли.",
+        en: "When the pilot read back the instruction, the controller realized that he had been misunderstood.",
+        keyVerb: "had been misunderstood",
+        options: ["had been misunderstood", "is misunderstood", "was misunderstanding", "has misunderstood"],
+        rule: "Past Perfect Passive",
+        chunks: ["When the pilot read back the instruction,", "the controller realized", "that he had been misunderstood."]
+      },
+      {
+        id: 14,
+        ru: "Пассажир спросил, как попасть к выходу 7, и ему ответили, что нужно следовать по магистральной по направлению к аэровокзалу и перед пересечением с Ф остановиться.",
+        en: "The passenger asked how to get to gate 7, and he was told to follow the main taxiway towards the terminal and stop before the intersection with F.",
+        keyVerb: "was told to follow",
+        options: ["was told to follow", "was told following", "told to follow", "was telling to follow"],
+        rule: "Косвенный приказ (to + V)",
+        chunks: ["The passenger asked how to get to gate 7,", "and he was told to follow the main taxiway", "towards the terminal", "and stop before the intersection with F."]
+      },
+      {
+        id: 15,
+        ru: "Диспетчер руления признал, что перепутал позывной, и борт выкатился на активную ВПП.",
+        en: "The ground controller admitted that he had confused the callsign, and the aircraft had entered the active runway.",
+        keyVerb: "had confused",
+        options: ["had confused", "confuses", "is confusing", "will confuse"],
+        rule: "Past Simple → Past Perfect",
+        chunks: ["The ground controller admitted", "that he had confused the callsign,", "and the aircraft had entered", "the active runway."]
+      }
+    ];
+
+    // =========================================================================
+    // DATA: 37 UNIT 1 TERMS (RUNWAY INCURSION)
+    // =========================================================================
+    const TERMS = [
+      { id: 1, en: "maintenance truck", ru: "грузовик тех. служб" },
+      { id: 2, en: "to radio", ru: "связываться по радио" },
+      { id: 3, en: "to make a request", ru: "делать запрос" },
+      { id: 4, en: "to receive clearance", ru: "получать разрешение" },
+      { id: 5, en: "go ahead", ru: "давай говори, я слушаю / передавайте" },
+      { id: 6, en: "to hold short of runway / taxiway", ru: "ожидать перед пересечением полосы / РД" },
+      { id: 7, en: "to read back", ru: "повторить как понял, дать квитанцию" },
+      { id: 8, en: "ambiguity", ru: "двойственность, второй смысл" },
+      { id: 9, en: "in a literal sense", ru: "в буквальном смысле" },
+      { id: 10, en: "pass your message", ru: "передавайте своё сообщение" },
+      { id: 11, en: "hold short of 30R", ru: "ожидайте перед ВПП 30 правая" },
+      { id: 12, en: "step by step / progressive taxi", ru: "руление по указанию диспетчера (до точки, затем связь)" },
+      { id: 13, en: "detailed taxi instruction", ru: "подробные указания по рулению (под запись + readback)" },
+      { id: 14, en: "main taxiway", ru: "магистральная РД (параллельна ВПП)" },
+      { id: 15, en: "high-speed exits", ru: "скоростные съезды с ВПП (РД скоростного съезда)" },
+      { id: 16, en: "taxi via", ru: "рулите по..." },
+      { id: 17, en: "holding point", ru: "предварительный старт / точка ожидания" },
+      { id: 18, en: "to line up", ru: "выходить на исполнительный старт" },
+      { id: 19, en: "outbound traffic", ru: "вылетающие ВС" },
+      { id: 20, en: "inbound traffic", ru: "прилетающие ВС" },
+      { id: 21, en: "signage", ru: "система указателей (знаки)" },
+      { id: 22, en: "blast fence", ru: "газоотбойный щит" },
+      { id: 23, en: "hotspot", ru: "точка риска выкатывания на ВПП" },
+      { id: 24, en: "marginal weather conditions", ru: "погодные условия в пределах допуска" },
+      { id: 25, en: "arrow", ru: "стрелка" },
+      { id: 26, en: "scheduled", ru: "рейсовый (регулярный)" },
+      { id: 27, en: "domestic", ru: "внутренний (рейс)" },
+      { id: 28, en: "runway-in-use / active runway", ru: "рабочая ВПП" },
+      { id: 29, en: "holding position", ru: "место ожидания (в случае конфликта)" },
+      { id: 30, en: "to backtrack", ru: "рулить на 180° по полосе" },
+      { id: 31, en: "to confuse callsign", ru: "перепутать позывной" },
+      { id: 32, en: "idiomatic language", ru: "язык, наполненный идиомами" },
+      { id: 33, en: "plain English", ru: "простой английский" },
+      { id: 34, en: "to taxi into position", ru: "выходить на исполнительный старт (нестандарт. США)" },
+      { id: 35, en: "on the extreme right / left", ru: "самый правый / левый" },
+      { id: 36, en: "holding short", ru: "ожидает пересечения ВПП" },
+      { id: 37, en: "entering the apron", ru: "въезд / выход на перрон" }
+    ];
+
+    // =========================================================================
+    // STATE & STORAGE
+    // =========================================================================
+    const KEY_TICKETS = 'aviaexam_tickets_v1';
+    const KEY_TERMS = 'aviaexam_terms_v1';
+    const KEY_THEME = 'aviaexam_theme_v1';
+
+    let workspace = 'tickets'; // 'tickets' | 'terms'
+    let ticketTab = 'learn';   // 'learn' | 'cards' | 'type' | 'cheat'
+    let termTab = 'cards';     // 'cards' | 'type' | 'learn' | 'list'
+
+    // Mastery maps: 0 = unseen, 1 = stage 1 passed, 2 = mastered
+    let ticketMastery = {};
+    let termMastery = {};
+
+    // Ticket Learn State
+    let tlRound = 1, tlQueue = [], tlInitCount = 5, tlAttempts = 0, tlCorrect = 0, tlLocked = false;
+    let tlS2Selected = [], tlS2Pool = [];
+
+    // Ticket Cards State
+    let tcOrder = TICKETS.map((_, i) => i), tcIdx = 0, tcDir = 'ru';
+
+    // Ticket Type State
+    let ttIdx = 0;
+
+    // Terms Direction ('en' = EN->RU, 'ru' = RU->EN)
+    let termsDir = 'en';
+
+    // Terms Cards State
+    let vcOrder = TERMS.map((_, i) => i), vcIdx = 0;
+
+    // Terms Type State
+    let vtOrder = TERMS.map((_, i) => i), vtIdx = 0, vtHintLen = 0;
+
+    // Terms Learn State (Rounds of 7)
+    let vlRound = 1, vlQueue = [], vlInitCount = 7, vlAttempts = 0, vlCorrect = 0, vlLocked = false;
+
+    function loadProgress() {
+      try { ticketMastery = JSON.parse(localStorage.getItem(KEY_TICKETS)) || {}; } catch (e) { ticketMastery = {}; }
+      try { termMastery = JSON.parse(localStorage.getItem(KEY_TERMS)) || {}; } catch (e) { termMastery = {}; }
+      TICKETS.forEach(t => { if (typeof ticketMastery[t.id] !== 'number') ticketMastery[t.id] = 0; });
+      TERMS.forEach(t => { if (typeof termMastery[t.id] !== 'number') termMastery[t.id] = 0; });
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(KEY_TICKETS, JSON.stringify(ticketMastery));
+        localStorage.setItem(KEY_TERMS, JSON.stringify(termMastery));
+      } catch (e) {}
+      updateHeaderStats();
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-inner').textContent = msg;
+      t.classList.remove('opacity-0');
+      t.classList.add('opacity-100');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        t.classList.remove('opacity-100');
+        t.classList.add('opacity-0');
+      }, 2000);
+    }
+
+    function toggleResetBar(id, show) {
+      document.getElementById(id).classList.toggle('hidden', !show);
+    }
+
+    function flipCard(id) {
+      document.getElementById(id).classList.toggle('is-flipped');
+    }
+
+    // Forgiving string comparison
+    function normalizeStr(s) {
+      return (s || '')
+        .toLowerCase()
+        .replace(/ё/g, 'е')
+        .replace(/\(.*?\)/g, ' ')
+        .replace(/[.,!?;:'"«»\-—]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function stripLeadingTo(s) {
+      return s.replace(/^to\s+/, '').trim();
+    }
+
+    function isTermAnswerMatch(userInput, targetRaw) {
+      const u = stripLeadingTo(normalizeStr(userInput));
+      if (!u) return false;
+      const fullNorm = stripLeadingTo(normalizeStr(targetRaw));
+      if (u === fullNorm) return true;
+
+      // Split by "/" or "," to accept either alternative
+      const parts = targetRaw.split(/[\/,]/).map(p => stripLeadingTo(normalizeStr(p))).filter(Boolean);
+      return parts.some(p => u === p);
+    }
+
+    function isSentenceMatch(userInput, targetRaw) {
+      return normalizeStr(userInput) === normalizeStr(targetRaw);
+    }
+
+    // =========================================================================
+    // THEME & HEADER & WORKSPACE SWITCHING
+    // =========================================================================
+    function initTheme() {
+      try {
+        if (localStorage.getItem(KEY_THEME) === 'light') {
+          document.documentElement.classList.remove('dark');
+        } else {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem(KEY_THEME, isDark ? 'dark' : 'light'); } catch (e) {}
+    }
+
+    function updateHeaderStats() {
+      const tMastered = TICKETS.filter(t => ticketMastery[t.id] >= 2).length;
+      const vMastered = TERMS.filter(t => termMastery[t.id] >= 2).length;
+
+      document.getElementById('tl-mastered').textContent = tMastered;
+      document.getElementById('tc-known-badge').textContent = `Знаю: ${tMastered}`;
+      document.getElementById('vl-mastered').textContent = vMastered;
+      document.getElementById('vc-known-stat').textContent = `Знаю: ${vMastered}`;
+
+      if (workspace === 'tickets') {
+        document.getElementById('header-subtitle').textContent = 'Reported Speech • 15 фраз';
+        document.getElementById('header-mastery-text').textContent = `${tMastered}/15`;
+      } else {
+        document.getElementById('header-subtitle').textContent = 'Unit 1: Runway Incursion • 37 слов';
+        document.getElementById('header-mastery-text').textContent = `${vMastered}/37`;
+      }
+    }
+
+    function switchWorkspace(ws) {
+      workspace = ws;
+      const isTickets = ws === 'tickets';
+
+      document.getElementById('workspace-tickets').classList.toggle('hidden', !isTickets);
+      document.getElementById('workspace-terms').classList.toggle('hidden', isTickets);
+      document.getElementById('nav-tickets').classList.toggle('hidden', !isTickets);
+      document.getElementById('nav-terms').classList.toggle('hidden', isTickets);
+
+      const bT = document.getElementById('ws-btn-tickets');
+      const bV = document.getElementById('ws-btn-terms');
+      if (isTickets) {
+        bT.className = 'py-2.5 px-3 rounded-xl text-xs font-extrabold transition-all flex items-center justify-center gap-1.5 bg-sky-500 text-slate-950 shadow-sm';
+        bV.className = 'py-2.5 px-3 rounded-xl text-xs font-extrabold transition-all flex items-center justify-center gap-1.5 text-slate-600 dark:text-slate-400';
+      } else {
+        bV.className = 'py-2.5 px-3 rounded-xl text-xs font-extrabold transition-all flex items-center justify-center gap-1.5 bg-sky-500 text-slate-950 shadow-sm';
+        bT.className = 'py-2.5 px-3 rounded-xl text-xs font-extrabold transition-all flex items-center justify-center gap-1.5 text-slate-600 dark:text-slate-400';
+      }
+
+      updateHeaderStats();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchTicketTab(tab) {
+      ticketTab = tab;
+      ['learn', 'cards', 'type', 'cheat'].forEach(t => {
+        document.getElementById(`t-tab-${t}`).classList.toggle('hidden', t !== tab);
+        document.getElementById(`nt-${t}`).className = t === tab
+          ? 'flex flex-col items-center gap-1 py-1 text-sky-500 dark:text-sky-400'
+          : 'flex flex-col items-center gap-1 py-1 text-slate-400 dark:text-slate-500';
+      });
+      if (tab === 'cards') renderTicketCard();
+      if (tab === 'type') renderTicketType();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchTermTab(tab) {
+      termTab = tab;
+      ['cards', 'type', 'learn', 'list'].forEach(t => {
+        document.getElementById(`v-tab-${t}`).classList.toggle('hidden', t !== tab);
+        document.getElementById(`nv-${t}`).className = t === tab
+          ? 'flex flex-col items-center gap-1 py-1 text-sky-500 dark:text-sky-400'
+          : 'flex flex-col items-center gap-1 py-1 text-slate-400 dark:text-slate-500';
+      });
+      if (tab === 'cards') renderTermCard();
+      if (tab === 'type') renderTermType();
+      if (tab === 'list') renderTermsList();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // WORKSPACE 1: TICKETS — QUIZLET LEARN (ROUNDS OF 5)
+    // =========================================================================
+    function startTicketLearnRound() {
+      document.getElementById('tl-summary').classList.add('hidden');
+      document.getElementById('tl-active').classList.remove('hidden');
+
+      const s1 = TICKETS.filter(t => ticketMastery[t.id] === 1);
+      const s0 = TICKETS.filter(t => ticketMastery[t.id] === 0);
+      let pool = [...s1, ...s0].slice(0, 5);
+
+      if (pool.length === 0) {
+        pool = shuffle(TICKETS).slice(0, 5);
+        tlQueue = pool.map(t => ({ id: t.id, stage: 2, isRequeue: false }));
+      } else {
+        tlQueue = pool.map(t => ({ id: t.id, stage: ticketMastery[t.id] === 1 ? 2 : 1, isRequeue: false }));
+      }
+
+      tlInitCount = tlQueue.length;
+      tlAttempts = 0;
+      tlCorrect = 0;
+      document.getElementById('tl-round-badge').textContent = `Раунд ${tlRound}`;
+      renderTicketLearn();
+    }
+
+    function renderTicketLearn() {
+      if (tlQueue.length === 0) {
+        document.getElementById('tl-active').classList.add('hidden');
+        document.getElementById('tl-summary').classList.remove('hidden');
+        document.getElementById('tl-progress-bar').style.width = '100%';
+        const acc = tlAttempts > 0 ? Math.round((tlCorrect / tlAttempts) * 100) : 100;
+        const m = TICKETS.filter(t => ticketMastery[t.id] >= 2).length;
+        document.getElementById('tl-sum-acc').textContent = `${acc}%`;
+        document.getElementById('tl-sum-total').textContent = `${m}/15`;
+        document.getElementById('tl-sum-title').textContent = m === 15 ? 'Все 15 билетов освоены! 🏆' : `Раунд ${tlRound} завершен!`;
+        document.getElementById('tl-sum-desc').textContent = m === 15
+          ? 'Можешь запустить раунд повторения или перейти к выписыванию.'
+          : 'Билеты с 1-го этапа перейдут на сборку в следующем раунде.';
+        tlRound++;
+        return;
+      }
+
+      tlLocked = false;
+      const cur = tlQueue[0];
+      const item = TICKETS.find(t => t.id === cur.id);
+      const pct = Math.round(((tlInitCount - tlQueue.length) / tlInitCount) * 100);
+      document.getElementById('tl-progress-bar').style.width = `${Math.max(0, pct)}%`;
+      document.getElementById('tl-queue-label').textContent = `Осталось: ${tlQueue.length}`;
+
+      const isS1 = cur.stage === 1;
+      document.getElementById('tl-stage-label').textContent = isS1 ? 'Этап 1: Выбор формы' : 'Этап 2: Сборка фразы';
+      document.getElementById('tl-pill').textContent = isS1 ? 'Этап 1 • Выбор' : 'Этап 2 • Сборка';
+      document.getElementById('tl-requeue').classList.toggle('hidden', !cur.isRequeue);
+      document.getElementById('tl-ru').textContent = item.ru;
+      document.getElementById('tl-feedback').classList.add('hidden');
+
+      if (isS1) {
+        document.getElementById('tl-gap-box').classList.remove('hidden');
+        document.getElementById('tl-gap-text').textContent = item.en.replace(item.keyVerb, '________');
+        document.getElementById('tl-stage1').classList.remove('hidden');
+        document.getElementById('tl-stage2').classList.add('hidden');
+
+        const container = document.getElementById('tl-stage1');
+        container.innerHTML = '';
+        shuffle(item.options).forEach(opt => {
+          const btn = document.createElement('button');
+          btn.className = 'glass-card py-3.5 px-4 rounded-2xl text-sm font-semibold text-left active:scale-[0.98] transition';
+          btn.textContent = opt;
+          btn.onclick = () => {
+            if (tlLocked) return;
+            tlLocked = true;
+            tlAttempts++;
+            const ok = opt === item.keyVerb;
+            if (ok) {
+              tlCorrect++;
+              btn.classList.add('!bg-emerald-500/20', '!border-emerald-400', '!text-emerald-600', 'dark:!text-radar');
+              if (ticketMastery[item.id] < 1) ticketMastery[item.id] = 1;
+              saveProgress();
+            } else {
+              btn.classList.add('!bg-rose-500/20', '!border-rose-400', '!text-rose-600', 'dark:!text-coral');
+              Array.from(container.children).forEach(b => {
+                if (b.textContent === item.keyVerb) b.classList.add('!bg-emerald-500/20', '!border-emerald-400');
+              });
+            }
+            showTicketLearnFeedback(ok, item);
+          };
+          container.appendChild(btn);
+        });
+      } else {
+        document.getElementById('tl-gap-box').classList.add('hidden');
+        document.getElementById('tl-stage1').classList.add('hidden');
+        document.getElementById('tl-stage2').classList.remove('hidden');
+        tlS2Selected = [];
+        tlS2Pool = shuffle(item.chunks.map((text, idx) => ({ idx, text })));
+        document.getElementById('tl-s2-drop').className = 'glass-card rounded-2xl p-3.5 min-h-[84px] border-2 border-dashed border-slate-300 dark:border-slate-700 transition-colors';
+        renderTicketLearnS2();
+      }
+    }
+
+    function renderTicketLearnS2() {
+      const sel = document.getElementById('tl-s2-selected');
+      const pool = document.getElementById('tl-s2-pool');
+      document.getElementById('tl-s2-placeholder').classList.toggle('hidden', tlS2Selected.length > 0);
+      sel.innerHTML = '';
+      tlS2Selected.forEach((c, i) => {
+        const b = document.createElement('button');
+        b.className = 'px-3 py-2 rounded-xl bg-sky-500/20 border border-sky-400/50 text-sky-700 dark:text-sky-200 text-xs font-semibold text-left';
+        b.textContent = c.text;
+        b.onclick = () => { if (tlLocked) return; tlS2Selected.splice(i, 1); tlS2Pool.push(c); renderTicketLearnS2(); };
+        sel.appendChild(b);
+      });
+      pool.innerHTML = '';
+      tlS2Pool.forEach((c, i) => {
+        const b = document.createElement('button');
+        b.className = 'px-3 py-2.5 rounded-xl glass-card text-xs font-semibold text-left';
+        b.textContent = c.text;
+        b.onclick = () => { if (tlLocked) return; tlS2Pool.splice(i, 1); tlS2Selected.push(c); renderTicketLearnS2(); };
+        pool.appendChild(b);
+      });
+    }
+
+    function clearTicketLearnS2() {
+      if (tlLocked) return;
+      const item = TICKETS.find(t => t.id === tlQueue[0].id);
+      tlS2Selected = [];
+      tlS2Pool = shuffle(item.chunks.map((text, idx) => ({ idx, text })));
+      renderTicketLearnS2();
+    }
+
+    function checkTicketLearnS2() {
+      if (tlLocked) return;
+      if (tlS2Selected.length === 0) { showToast('Собери предложение из блоков'); return; }
+      tlLocked = true;
+      tlAttempts++;
+      const item = TICKETS.find(t => t.id === tlQueue[0].id);
+      const ok = tlS2Selected.map(c => c.text).join(' ') === item.en;
+      const dz = document.getElementById('tl-s2-drop');
+      dz.classList.remove('border-slate-300', 'dark:border-slate-700');
+      if (ok) {
+        tlCorrect++;
+        dz.classList.add('border-emerald-500');
+        ticketMastery[item.id] = 2;
+        saveProgress();
+      } else {
+        dz.classList.add('border-rose-500');
+      }
+      showTicketLearnFeedback(ok, item);
+    }
+
+    function showTicketLearnFeedback(ok, item) {
+      const fb = document.getElementById('tl-feedback');
+      fb.className = `rounded-3xl p-4 border space-y-2.5 animate-enter ${ok ? 'bg-emerald-500/10 border-emerald-500/30' : 'bg-rose-500/10 border-rose-500/30'}`;
+      const title = document.getElementById('tl-fb-title');
+      title.textContent = ok ? '✅ Верно!' : '❌ Ошибка — повторим в этом раунде';
+      title.className = `text-sm font-extrabold ${ok ? 'text-emerald-600 dark:text-radar' : 'text-rose-600 dark:text-coral'}`;
+      document.getElementById('tl-fb-rule-tag').textContent = item.rule;
+      document.getElementById('tl-fb-en').textContent = item.en;
+      tlQueue[0]._ok = ok;
+    }
+
+    function advanceTicketLearn() {
+      const cur = tlQueue.shift();
+      if (!cur._ok) tlQueue.push({ id: cur.id, stage: cur.stage, isRequeue: true });
+      renderTicketLearn();
+    }
+
+    function resetTicketsProgress() {
+      TICKETS.forEach(t => ticketMastery[t.id] = 0);
+      saveProgress();
+      tlRound = 1;
+      toggleResetBar('tl-reset-bar', false);
+      showToast('Прогресс по билетам сброшен');
+      startTicketLearnRound();
+    }
+
+    // =========================================================================
+    // WORKSPACE 1: TICKETS — 3D CARDS
+    // =========================================================================
+    function setTicketCardDir(dir) {
+      tcDir = dir;
+      document.getElementById('tc-dir-ru').className = dir === 'ru'
+        ? 'py-1.5 text-[11px] font-bold rounded-lg bg-sky-500 text-slate-950 transition'
+        : 'py-1.5 text-[11px] font-bold rounded-lg text-slate-500 dark:text-slate-400 transition';
+      document.getElementById('tc-dir-en').className = dir === 'en'
+        ? 'py-1.5 text-[11px] font-bold rounded-lg bg-sky-500 text-slate-950 transition'
+        : 'py-1.5 text-[11px] font-bold rounded-lg text-slate-500 dark:text-slate-400 transition';
+      renderTicketCard();
+    }
+
+    function shuffleTicketCards() {
+      tcOrder = shuffle(tcOrder);
+      tcIdx = 0;
+      showToast('Билеты перемешаны 🔀');
+      renderTicketCard();
+    }
+
+    function renderTicketCard() {
+      document.getElementById('tc-flip').classList.remove('is-flipped');
+      const item = TICKETS[tcOrder[tcIdx]];
+      document.getElementById('tc-counter').textContent = `Карточка ${tcIdx + 1} / ${TICKETS.length}`;
+      document.getElementById('tc-front-badge').textContent = `Билет №${item.id}`;
+      document.getElementById('tc-back-rule').textContent = item.rule;
+
+      if (tcDir === 'ru') {
+        document.getElementById('tc-front-lang').textContent = 'RU';
+        document.getElementById('tc-front-text').textContent = item.ru;
+        document.getElementById('tc-back-lang').textContent = 'EN';
+        document.getElementById('tc-back-text').textContent = item.en;
+      } else {
+        document.getElementById('tc-front-lang').textContent = 'EN';
+        document.getElementById('tc-front-text').textContent = item.en;
+        document.getElementById('tc-back-lang').textContent = 'RU';
+        document.getElementById('tc-back-text').textContent = item.ru;
+      }
+    }
+
+    function markTicketCard(known) {
+      const item = TICKETS[tcOrder[tcIdx]];
+      if (known) {
+        ticketMastery[item.id] = 2;
+        saveProgress();
+      } else if (ticketMastery[item.id] === 2) {
+        ticketMastery[item.id] = 1;
+        saveProgress();
+      }
+      tcIdx = (tcIdx + 1) % TICKETS.length;
+      renderTicketCard();
+    }
+
+    // =========================================================================
+    // WORKSPACE 1: TICKETS — TYPING
+    // =========================================================================
+    function renderTicketType() {
+      const item = TICKETS[ttIdx];
+      document.getElementById('tt-num').textContent = item.id;
+      document.getElementById('tt-rule-badge').textContent = item.rule;
+      document.getElementById('tt-ru').textContent = item.ru;
+      document.getElementById('tt-input').value = '';
+      document.getElementById('tt-feedback').classList.add('hidden');
+    }
+
+    function prevTicketType() { ttIdx = (ttIdx - 1 + TICKETS.length) % TICKETS.length; renderTicketType(); }
+    function nextTicketType() { ttIdx = (ttIdx + 1) % TICKETS.length; renderTicketType(); }
+
+    function hintTicketType() {
+      const item = TICKETS[ttIdx];
+      const inp = document.getElementById('tt-input');
+      const targetWords = item.en.split(' ');
+      const curWords = inp.value.trim() ? inp.value.trim().split(/\s+/) : [];
+      if (curWords.length < targetWords.length) {
+        curWords.push(targetWords[curWords.length]);
+        inp.value = curWords.join(' ') + ' ';
+        inp.focus();
+      }
+    }
+
+    function revealTicketType() {
+      const item = TICKETS[ttIdx];
+      showTicketTypeFeedback(false, item, 'Эталонный перевод:');
+    }
+
+    function checkTicketType() {
+      const item = TICKETS[ttIdx];
+      const val = document.getElementById('tt-input').value;
+      if (!val.trim()) { showToast('Введи перевод'); return; }
+      const ok = isSentenceMatch(val, item.en);
+      if (ok) { ticketMastery[item.id] = 2; saveProgress(); }
+      showTicketTypeFeedback(ok, item, ok ? '✅ Идеально!' : '❌ Есть отличия от эталона:');
+    }
+
+    function showTicketTypeFeedback(ok, item, msg) {
+      const fb = document.getElementById('tt-feedback');
+      fb.className = `rounded-3xl p-4 border space-y-2.5 animate-enter ${ok ? 'bg-emerald-500/10 border-emerald-500/30' : 'bg-amber-500/10 border-amber-500/30'}`;
+      const st = document.getElementById('tt-fb-status');
+      st.textContent = msg;
+      st.className = `text-sm font-extrabold ${ok ? 'text-emerald-600 dark:text-radar' : 'text-amber-600 dark:text-amber-400'}`;
+      document.getElementById('tt-fb-en').textContent = item.en;
+    }
+
+    // =========================================================================
+    // WORKSPACE 2: TERMS — DIRECTION SWITCHER
+    // =========================================================================
+    function setTermsDir(dir) {
+      termsDir = dir;
+      document.getElementById('terms-dir-en').className = dir === 'en'
+        ? 'flex-1 py-2 px-2 rounded-xl text-[11px] font-extrabold transition bg-sky-500 text-slate-950 shadow-sm'
+        : 'flex-1 py-2 px-2 rounded-xl text-[11px] font-extrabold transition text-slate-500 dark:text-slate-400';
+      document.getElementById('terms-dir-ru').className = dir === 'ru'
+        ? 'flex-1 py-2 px-2 rounded-xl text-[11px] font-extrabold transition bg-sky-500 text-slate-950 shadow-sm'
+        : 'flex-1 py-2 px-2 rounded-xl text-[11px] font-extrabold transition text-slate-500 dark:text-slate-400';
+
+      renderTermCard();
+      renderTermType();
+      renderTermLearn();
+    }
+
+    // =========================================================================
+    // WORKSPACE 2: TERMS — 3D CARDS
+    // =========================================================================
+    function shuffleTermCards() {
+      vcOrder = shuffle(vcOrder);
+      vcIdx = 0;
+      showToast('37 терминов перемешаны 🔀');
+      renderTermCard();
+    }
+
+    function renderTermCard() {
+      document.getElementById('vc-flip').classList.remove('is-flipped');
+      const item = TERMS[vcOrder[vcIdx]];
+      document.getElementById('vc-counter').textContent = `${vcIdx + 1} / ${TERMS.length}`;
+      document.getElementById('vc-progress').style.width = `${Math.round(((vcIdx + 1) / TERMS.length) * 100)}%`;
+      document.getElementById('vc-front-num').textContent = `#${item.id}`;
+
+      if (termsDir === 'en') {
+        document.getElementById('vc-front-lang').textContent = 'EN';
+        document.getElementById('vc-front-text').textContent = item.en;
+        document.getElementById('vc-back-lang').textContent = 'RU';
+        document.getElementById('vc-back-text').textContent = item.ru;
+      } else {
+        document.getElementById('vc-front-lang').textContent = 'RU';
+        document.getElementById('vc-front-text').textContent = item.ru;
+        document.getElementById('vc-back-lang').textContent = 'EN';
+        document.getElementById('vc-back-text').textContent = item.en;
+      }
+    }
+
+    function markTermCard(known) {
+      const item = TERMS[vcOrder[vcIdx]];
+      if (known) {
+        termMastery[item.id] = 2;
+        saveProgress();
+      } else if (termMastery[item.id] === 2) {
+        termMastery[item.id] = 1;
+        saveProgress();
+      }
+      vcIdx = (vcIdx + 1) % TERMS.length;
+      renderTermCard();
+    }
+
+    // =========================================================================
+    // WORKSPACE 2: TERMS — TYPING
+    // =========================================================================
+    function shuffleTermType() {
+      vtOrder = shuffle(vtOrder);
+      vtIdx = 0;
+      showToast('Порядок перемешан 🔀');
+      renderTermType();
+    }
+
+    function renderTermType() {
+      vtHintLen = 0;
+      const item = TERMS[vtOrder[vtIdx]];
+      document.getElementById('vt-counter').textContent = `${vtIdx + 1} / ${TERMS.length}`;
+      document.getElementById('vt-prompt-lang').textContent = termsDir === 'en' ? 'Переведи на русский (EN → RU)' : 'Переведи на английский (RU → EN)';
+      document.getElementById('vt-prompt-text').textContent = termsDir === 'en' ? item.en : item.ru;
+      document.getElementById('vt-input').value = '';
+      document.getElementById('vt-feedback').classList.add('hidden');
+    }
+
+    function hintTermType() {
+      const item = TERMS[vtOrder[vtIdx]];
+      const target = termsDir === 'en' ? item.ru : item.en;
+      vtHintLen = Math.min(target.length, vtHintLen + 3);
+      const inp = document.getElementById('vt-input');
+      inp.value = target.slice(0, vtHintLen);
+      inp.focus();
+    }
+
+    function dontKnowTermType() {
+      const item = TERMS[vtOrder[vtIdx]];
+      const target = termsDir === 'en' ? item.ru : item.en;
+      showTermTypeFeedback(false, target, 'Правильный перевод:');
+    }
+
+    function checkTermType() {
+      const item = TERMS[vtOrder[vtIdx]];
+      const target = termsDir === 'en' ? item.ru : item.en;
+      const val = document.getElementById('vt-input').value;
+      if (!val.trim()) { showToast('Введи ответ'); return; }
+      const ok = isTermAnswerMatch(val, target);
+      if (ok) { termMastery[item.id] = 2; saveProgress(); }
+      showTermTypeFeedback(ok, target, ok ? '✅ Верно!' : '❌ Не совсем точно:');
+    }
+
+    function showTermTypeFeedback(ok, target, title) {
+      const fb = document.getElementById('vt-feedback');
+      fb.className = `rounded-3xl p-4 border space-y-2.5 animate-enter ${ok ? 'bg-emerald-500/10 border-emerald-500/30' : 'bg-rose-500/10 border-rose-500/30'}`;
+      const st = document.getElementById('vt-fb-status');
+      st.textContent = title;
+      st.className = `text-sm font-extrabold ${ok ? 'text-emerald-600 dark:text-radar' : 'text-rose-600 dark:text-coral'}`;
+      document.getElementById('vt-fb-answer').textContent = target;
+    }
+
+    function nextTermType() {
+      vtIdx = (vtIdx + 1) % TERMS.length;
+      renderTermType();
+      document.getElementById('vt-input').focus();
+    }
+
+    // =========================================================================
+    // WORKSPACE 2: TERMS — QUIZLET LEARN (ROUNDS OF 7)
+    // =========================================================================
+    function startTermLearnRound() {
+      document.getElementById('vl-summary').classList.add('hidden');
+      document.getElementById('vl-active').classList.remove('hidden');
+
+      const s1 = TERMS.filter(t => termMastery[t.id] === 1);
+      const s0 = TERMS.filter(t => termMastery[t.id] === 0);
+      let pool = [...s1, ...s0].slice(0, 7);
+
+      if (pool.length === 0) {
+        pool = shuffle(TERMS).slice(0, 7);
+        vlQueue = pool.map(t => ({ id: t.id, stage: 2, isRequeue: false }));
+      } else {
+        vlQueue = pool.map(t => ({ id: t.id, stage: termMastery[t.id] === 1 ? 2 : 1, isRequeue: false }));
+      }
+
+      vlInitCount = vlQueue.length;
+      vlAttempts = 0;
+      vlCorrect = 0;
+      document.getElementById('vl-round-badge').textContent = `Раунд ${vlRound}`;
+      renderTermLearn();
+    }
+
+    function renderTermLearn() {
+      if (vlQueue.length === 0) {
+        document.getElementById('vl-active').classList.add('hidden');
+        document.getElementById('vl-summary').classList.remove('hidden');
+        document.getElementById('vl-progress-bar').style.width = '100%';
+        const acc = vlAttempts > 0 ? Math.round((vlCorrect / vlAttempts) * 100) : 100;
+        const m = TERMS.filter(t => termMastery[t.id] >= 2).length;
+        document.getElementById('vl-sum-acc').textContent = `${acc}%`;
+        document.getElementById('vl-sum-total').textContent = `${m}/37`;
+        document.getElementById('vl-sum-title').textContent = m === 37 ? 'Все 37 терминов выучены! 🏆' : `Раунд ${vlRound} завершен!`;
+        document.getElementById('vl-sum-desc').textContent = m === 37
+          ? 'Отличный результат! Можно запустить раунд повторения.'
+          : 'Термины с 1-го этапа перейдут на выписывание в следующем раунде.';
+        vlRound++;
+        return;
+      }
+
+      vlLocked = false;
+      const cur = vlQueue[0];
+      const item = TERMS.find(t => t.id === cur.id);
+      const pct = Math.round(((vlInitCount - vlQueue.length) / vlInitCount) * 100);
+      document.getElementById('vl-progress-bar').style.width = `${Math.max(0, pct)}%`;
+      document.getElementById('vl-queue-label').textContent = `Осталось: ${vlQueue.length}`;
+
+      const isS1 = cur.stage === 1;
+      document.getElementById('vl-stage-label').textContent = isS1 ? 'Этап 1: Выбор из 4' : 'Этап 2: Выписывание';
+      document.getElementById('vl-pill').textContent = isS1 ? 'Этап 1 • Выбор' : 'Этап 2 • Письмо';
+      document.getElementById('vl-requeue').classList.toggle('hidden', !cur.isRequeue);
+
+      const promptText = termsDir === 'en' ? item.en : item.ru;
+      const answerText = termsDir === 'en' ? item.ru : item.en;
+      document.getElementById('vl-prompt').textContent = promptText;
+      document.getElementById('vl-feedback').classList.add('hidden');
+
+      if (isS1) {
+        document.getElementById('vl-stage1').classList.remove('hidden');
+        document.getElementById('vl-stage2').classList.add('hidden');
+
+        // Build 3 distractors + 1 correct
+        const distractors = shuffle(TERMS.filter(t => t.id !== item.id)).slice(0, 3).map(t => termsDir === 'en' ? t.ru : t.en);
+        const options = shuffle([answerText, ...distractors]);
+
+        const container = document.getElementById('vl-stage1');
+        container.innerHTML = '';
+        options.forEach(opt => {
+          const btn = document.createElement('button');
+          btn.className = 'glass-card py-3.5 px-4 rounded-2xl text-xs sm:text-sm font-semibold text-left active:scale-[0.98] transition';
+          btn.textContent = opt;
+          btn.onclick = () => {
+            if (vlLocked) return;
+            vlLocked = true;
+            vlAttempts++;
+            const ok = opt === answerText;
+            if (ok) {
+              vlCorrect++;
+              btn.classList.add('!bg-emerald-500/20', '!border-emerald-400', '!text-emerald-600', 'dark:!text-radar');
+              if (termMastery[item.id] < 1) termMastery[item.id] = 1;
+              saveProgress();
+            } else {
+              btn.classList.add('!bg-rose-500/20', '!border-rose-400', '!text-rose-600', 'dark:!text-coral');
+              Array.from(container.children).forEach(b => {
+                if (b.textContent === answerText) b.classList.add('!bg-emerald-500/20', '!border-emerald-400');
+              });
+            }
+            showTermLearnFeedback(ok, answerText);
+          };
+          container.appendChild(btn);
+        });
+      } else {
+        document.getElementById('vl-stage1').classList.add('hidden');
+        document.getElementById('vl-stage2').classList.remove('hidden');
+        const inp = document.getElementById('vl-s2-input');
+        inp.value = '';
+        inp.placeholder = termsDir === 'en' ? 'Введи перевод на русском...' : 'Введи термин на английском...';
+      }
+    }
+
+    function checkTermLearnS2() {
+      if (vlLocked) return;
+      const item = TERMS.find(t => t.id === vlQueue[0].id);
+      const target = termsDir === 'en' ? item.ru : item.en;
+      const val = document.getElementById('vl-s2-input').value;
+      if (!val.trim()) { showToast('Введи ответ'); return; }
+      vlLocked = true;
+      vlAttempts++;
+      const ok = isTermAnswerMatch(val, target);
+      if (ok) {
+        vlCorrect++;
+        termMastery[item.id] = 2;
+        saveProgress();
+      }
+      showTermLearnFeedback(ok, target);
+    }
+
+    function dontKnowTermLearnS2() {
+      if (vlLocked) return;
+      vlLocked = true;
+      vlAttempts++;
+      const item = TERMS.find(t => t.id === vlQueue[0].id);
+      const target = termsDir === 'en' ? item.ru : item.en;
+      showTermLearnFeedback(false, target);
+    }
+
+    function showTermLearnFeedback(ok, answerText) {
+      const fb = document.getElementById('vl-feedback');
+      fb.className = `rounded-3xl p-4 border space-y-2.5 animate-enter ${ok ? 'bg-emerald-500/10 border-emerald-500/30' : 'bg-rose-500/10 border-rose-500/30'}`;
+      const title = document.getElementById('vl-fb-title');
+      title.textContent = ok ? '✅ Верно!' : '❌ Ошибка — вернем в этот раунд';
+      title.className = `text-sm font-extrabold ${ok ? 'text-emerald-600 dark:text-radar' : 'text-rose-600 dark:text-coral'}`;
+      document.getElementById('vl-fb-answer').textContent = answerText;
+      vlQueue[0]._ok = ok;
+    }
+
+    function advanceTermLearn() {
+      const cur = vlQueue.shift();
+      if (!cur._ok) vlQueue.push({ id: cur.id, stage: cur.stage, isRequeue: true });
+      renderTermLearn();
+    }
+
+    // =========================================================================
+    // WORKSPACE 2: TERMS — ALL TERMS LIST
+    // =========================================================================
+    function renderTermsList() {
+      const q = (document.getElementById('v-search').value || '').toLowerCase().trim();
+      const filtered = TERMS.filter(t => t.en.toLowerCase().includes(q) || t.ru.toLowerCase().includes(q));
+      const container = document.getElementById('v-list-container');
+
+      container.innerHTML = filtered.map(t => {
+        const m = termMastery[t.id] || 0;
+        const dot = m >= 2 ? 'bg-emerald-400' : (m === 1 ? 'bg-amber-400' : 'bg-slate-400/40');
+        return `
+          <div class="glass-card rounded-2xl px-4 py-3 flex items-center justify-between gap-3">
+            <div class="flex items-start gap-2.5 min-w-0">
+              <span class="w-2 h-2 rounded-full ${dot} mt-1.5 shrink-0"></span>
+              <div class="min-w-0">
+                <p class="font-mono text-xs font-bold text-sky-600 dark:text-sky-400 break-words">${t.en}</p>
+                <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5 break-words">${t.ru}</p>
+              </div>
+            </div>
+            <span class="font-mono text-[10px] text-slate-400 shrink-0">#${t.id}</span>
+          </div>
+        `;
+      }).join('') || '<p class="text-center text-xs text-slate-400 py-8">Ничего не найдено</p>';
+    }
+
+    function resetTermsProgress() {
+      TERMS.forEach(t => termMastery[t.id] = 0);
+      saveProgress();
+      vlRound = 1;
+      toggleResetBar('vl-reset-bar', false);
+      showToast('Прогресс по терминам сброшен');
+      renderTermsList();
+      startTermLearnRound();
+    }
+
+    // =========================================================================
+    // KEYBOARD ENTER SUPPORT & BOOTSTRAP
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      loadProgress();
+      updateHeaderStats();
+
+      // Init Workspace 1
+      startTicketLearnRound();
+      renderTicketCard();
+      renderTicketType();
+
+      // Init Workspace 2
+      renderTermCard();
+      renderTermType();
+      startTermLearnRound();
+      renderTermsList();
+
+      // Enter key handlers for typing inputs
+      document.getElementById('vt-input').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          const fbHidden = document.getElementById('vt-feedback').classList.contains('hidden');
+          if (fbHidden) checkTermType(); else nextTermType();
+        }
+      });
+
+      document.getElementById('vl-s2-input').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (!vlLocked) checkTermLearnS2(); else advanceTermLearn();
+        }
+      });
+    });
+  </script>
+</body>
+</html>maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>AeroSpeech — Тренажер Reported Speech</title>
 
   <!-- Tailwind CSS CDN -->
